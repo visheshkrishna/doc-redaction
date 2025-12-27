@@ -7,21 +7,31 @@
     "dev_server_port": 3000
   },
   "scripts": {
-    "start": "concurrently \"npm run watch\" \"npm run dev-server\" \"office-addin-debugging start manifest.xml\"",
-    "dev-server": "http-server -S --cors . -p 3000",
-    "watch": "tsc -w",
-    "build": "tsc",
+    "start": "concurrently \"npm run dev-server\" \"office-addin-debugging start manifest.xml\"",
+    "dev-server": "vite",
+    "watch": "vite",
+    "build": "vite build",
     "stop": "office-addin-debugging stop manifest.xml",
     "validate": "office-addin-manifest validate manifest.xml"
   },
-  "dependencies": {},
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "semver": "^7.7.3"
+  },
   "devDependencies": {
+    "@types/node": "^25.0.3",
     "@types/office-js": "^1.0.377",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
     "concurrently": "^8.2.2",
     "http-server": "^14.1.1",
     "office-addin-debugging": "^5.1.6",
     "office-addin-dev-certs": "^1.13.5",
     "office-addin-manifest": "^1.13.6",
-    "typescript": "^5.4.2"
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.2",
+    "vite": "^7.3.0"
   }
 }
